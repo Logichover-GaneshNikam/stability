@@ -1,0 +1,8 @@
+# Security and privacy notes (Stability Trend & Shelf-Life Tool)
+
+- Single self-contained `index.html`: no external scripts, fonts, CDNs, analytics, cookies or trackers. External content is only plain `<a>` links to ICH, FDA, EMA and WHO documents (`rel="noopener noreferrer"`, `referrer` policy `no-referrer`).
+- Content-Security-Policy (meta): `default-src 'none'; script-src 'sha256-<hash of the inline script>'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; font-src 'none'; media-src 'none'; worker-src 'none'`. `connect-src 'none'` means the page cannot send data anywhere. The script hash is recomputed by the build (`src/build.sh`); do not edit `index.html` by hand.
+- No `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `eval`, `new Function` or `document.write` in the code (checked by grep at build time). A headless-browser check confirmed zero network requests beyond the page itself.
+- All user text is HTML-escaped before it is inserted into the page. Stored data and CSV imports pass through validation (`sanitize()`: type, length, count and ID whitelist checks; numeric checks for months and values; 2 MB file limit). CSV export guards against spreadsheet formula injection.
+- Data is kept only in the browser's `localStorage` (key `lhfd.stability.v1`). "Clear all my data" deletes it. The disclaimer pop-up uses `sessionStorage` (`lhfd_disclaimer_v1`) to show once per visit.
+- Hosted on GitHub Pages with HTTPS enforced. GitHub may keep ordinary server logs of visits; the tool itself collects nothing.
