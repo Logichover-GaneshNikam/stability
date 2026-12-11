@@ -12,6 +12,6 @@ Related: [Formulation Development Guide](https://logichover-ganeshnikam.github.i
 
 No data is collected or uploaded; everything stays in your browser (localStorage, cleared with "Clear all my data").
 
-For educational purposes only. Not a validated GxP system; verify results with validated software and the current official guidelines before any regulatory use. Built with help from Grok Bot; AI-assisted content may contain errors.
+For educational purposes only. Not a validated GxP system; verify results with validated software and the current official guidelines before any regulatory use. Built with help from AI; AI-assisted content may contain errors.
 
 Logichover F&D · © 2026 Ganesh Nikam
